@@ -12,7 +12,7 @@ export const insertCar = async (req, res) => {
             return res.status(400).json({Success: false, message: "Please insert in all required fleds"})
         }
         // Existance
-        const carExist = Car.findOne({plateNumber});
+        const carExist = await Car.findOne({plateNumber});
 
         if(carExist){
             return res.status(400).json({successs: false, message: "Car Alredy Exist"})

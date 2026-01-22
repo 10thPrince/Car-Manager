@@ -3,6 +3,10 @@ import dotenv from "dotenv"
 import connectDB from "./config/db.js";
 import userRoutes from './routes/userRoutes.js';
 import carRoutes from './routes/carsRoutes.js';
+import servicesRoutes from './routes/servicesRoutes.js';
+import serviceRecordRoutes from './routes/serviceRecordRoutes.js';
+import paymentRoutes from './routes/paymentRoutes.js';
+import billRoutes from './routes/billRoutes.js'
 import cors from 'cors'
 
 dotenv.config();
@@ -20,6 +24,11 @@ app.get('/', (req, res) => {
 
 app.use('/users', userRoutes);
 app.use('/car', carRoutes);
+app.use('/services', servicesRoutes);
+app.use('/records', serviceRecordRoutes);
+app.use('/payments', paymentRoutes);
+app.use('/bill', billRoutes);
+
 
 app.listen(port, ()=>{
     console.log(`App running on Port ${port}`)
